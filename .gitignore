@@ -1,0 +1,31 @@
+# Python & test/build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.coverage
+htmlcov/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+
+# Secrets, environment files & local target configuration
+.env
+.env.*
+*.log
+*.pem
+*.key
+config.json
+
+# Live host inspection logs & runtime lock (prevent leaking personal host details)
+results/inspections/
+
+# Local academic submission folder (chapter drafts & presentation PDF) & tool licenses
+teslim/
+.licenses/
+
+# macOS & IDE artifacts
+.DS_Store
+.vscode/
+.idea/

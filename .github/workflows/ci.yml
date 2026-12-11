@@ -1,0 +1,43 @@
+name: Sentinel CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-lint-sast:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install optional QA & SAST tools
+        run: python3 -m pip install --upgrade pip coverage ruff bandit
+
+      - name: Run unit tests with coverage
+        run: |
+          coverage run --source=src/sentinel -m unittest discover -s tests -v
+          coverage report -m
+
+      - name: Run Ruff static linter
+        run: ruff check src tests benchmarks main.py gui.py reset_lab_baseline.py
+
+      - name: Run Bandit SAST security scan
+        run: bandit -r src/sentinel -ll
+
+      - name: Verify reproducible benchmark suite
+        run: |
+          python3 -B benchmarks/run_benchmarks.py
+          test -f benchmarks/results/overall_method_summary.csv
+          test -f benchmarks/results/statistical_tests.csv
+          test -f benchmarks/figures/fig_optimality_comparison_bw.svg

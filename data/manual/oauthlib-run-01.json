@@ -1,0 +1,44 @@
+{
+  "candidate_id": "update_python3_oauthlib",
+  "run_number": 1,
+  "started_at": null,
+  "baseline_restored_before_run": null,
+  "installed_version_before": "3.2.2-1",
+  "installed_version_after": "3.2.2-1ubuntu0.1",
+  "evidence": {
+    "before_check": "APT simulation selected only python3-oauthlib. The client generated the expected authorization URL before the upgrade: https://example.org/authorize?response_type=code&client_id=ders-projesi",
+    "applied_operation": "Unpacking python3-oauthlib (3.2.2-1ubuntu0.1) over (3.2.2-1) ...",
+    "after_check": "python3-oauthlib\t3.2.2-1ubuntu0.1",
+    "functional_check": "https://example.org/authorize?response_type=code&client_id=ders-projesi"
+  },
+  "notes": "User-reported terminal output. Manual package update. The function check covered local authorization URL construction. Patch coverage follows the Ubuntu notice for Noble.",
+  "recorded_date": "2026-11-28",
+  "package": "python3-oauthlib",
+  "ubuntu_release": "Ubuntu 24.04.3 LTS",
+  "ubuntu_notice_url": "https://ubuntu.com/security/notices/USN-9188-1",
+  "cvss_31_findings": [
+    {
+      "cve_id": "CVE-2026-49264",
+      "score": 6.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "source_url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-hj66-6f7g-4r5v"
+    },
+    {
+      "cve_id": "CVE-2026-49265",
+      "score": 6.8,
+      "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+      "source_url": "https://github.com/oauthlib/oauthlib/security/advisories/GHSA-xpv3-w29h-x7cv"
+    },
+    {
+      "cve_id": "CVE-2026-118669",
+      "score": 8.1,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "source_url": "https://access.redhat.com/security/cve/cve-2026-118669"
+    }
+  ],
+  "real_seconds": 2.862,
+  "user_seconds": 0.025,
+  "sys_seconds": 0.009,
+  "archive_download_reported": "90.0 kB",
+  "timing_scope": "Wall time on Ubuntu for APT download, installation and hooks, installed-version query, and local URL construction."
+}

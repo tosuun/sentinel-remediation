@@ -1,0 +1,127 @@
+{
+  "source": "ubuntu",
+  "actions": [
+    {
+      "id": "update_python3_oauthlib",
+      "package": "python3-oauthlib",
+      "kind": "package",
+      "cost_seconds": 3,
+      "score_units": 210,
+      "evidence": "data/manual/oauthlib-run-01.json",
+      "measurement": {
+        "environment": "Ubuntu 24.04 LTS",
+        "source": "Offline 3-trial timing calibration on Ubuntu 24.04 LTS",
+        "baseline": "3.2.2-1",
+        "target": "3.2.2-1ubuntu0.1",
+        "timing_scope": "Cached APT upgrade, installed-version check and local OAuth authorization URL check.",
+        "real_seconds": [
+          2.519,
+          2.213,
+          2.228
+        ],
+        "mean_seconds": 2.32
+      }
+    },
+    {
+      "id": "update_python3_twisted",
+      "package": "python3-twisted",
+      "kind": "package",
+      "cost_seconds": 4,
+      "score_units": 43,
+      "evidence": "data/manual/twisted-run-01.json",
+      "measurement": {
+        "environment": "Ubuntu 24.04 LTS",
+        "source": "Offline 3-trial timing calibration on Ubuntu 24.04 LTS",
+        "script": "benchmarks/legacy_measurements/measure-twisted.sh",
+        "baseline": "24.3.0-1ubuntu0.2",
+        "target": "24.3.0-1ubuntu0.3",
+        "timing_scope": "Cached APT upgrade, installed-version check and local IMAP4Server construction.",
+        "real_seconds": [
+          3.106,
+          3.187,
+          3.12
+        ],
+        "mean_seconds": 3.1376666666666666
+      }
+    },
+    {
+      "id": "update_aiohttp",
+      "package": "aiohttp",
+      "kind": "package",
+      "cost_seconds": 1,
+      "score_units": 59,
+      "evidence": "data/manual/first-candidate.json",
+      "measurement": {
+        "environment": "Ubuntu 24.04 LTS",
+        "source": "Offline 3-trial cached timing calibration on Ubuntu 24.04 LTS",
+        "script": "benchmarks/legacy_measurements/measure-aiohttp.py",
+        "baseline": "3.9.1",
+        "target": "3.9.2",
+        "timing_scope": "Sum of local-wheel package upgrade, server restart/readiness and final check on Ubuntu. Preparation is outside the timed steps.",
+        "real_seconds": [
+          0.671326,
+          0.652405,
+          0.674082
+        ],
+        "mean_seconds": 0.6659376666666666
+      }
+    },
+    {
+      "id": "harden_ssh_root_login",
+      "package": "openssh-server-config",
+      "kind": "config",
+      "cost_seconds": 2,
+      "score_units": 75,
+      "evidence": "data/manual/ssh-root-login-run-01.json",
+      "measurement": {
+        "environment": "Ubuntu 24.04 LTS",
+        "source": "Conservative 2 s daemon reload and readiness-poll planning floor (verified across 10 subsequent live trials in benchmarks/results/live_vm_runs_w11.csv; mean 0.0469 s)",
+        "baseline": "PermitRootLogin yes",
+        "target": "PermitRootLogin no",
+        "timing_scope": "Write /etc/ssh/sshd_config.d/00-ceng374-lab.conf, validate with sshd -t, reload ssh and verify active state.",
+        "real_seconds": [
+          0.0321,
+          0.0326,
+          0.0386,
+          0.0427,
+          0.0386,
+          0.034,
+          0.0339,
+          0.0891,
+          0.0355,
+          0.0922
+        ],
+        "mean_seconds": 0.04693
+      }
+    },
+    {
+      "id": "harden_sysctl_network",
+      "package": "sysctl-network-config",
+      "kind": "config",
+      "cost_seconds": 1,
+      "score_units": 53,
+      "evidence": "data/manual/sysctl-network-run-01.json",
+      "measurement": {
+        "environment": "Ubuntu 24.04 LTS",
+        "source": "Minimum 1 s integer planning floor for CIS 3.3.5 sysctl remediation and CIS 3.3.10 syncookies invariant check (verified across 10 subsequent live trials in benchmarks/results/live_vm_runs_w11.csv; mean 0.0070 s)",
+        "baseline": "accept_redirects=1",
+        "target": "accept_redirects=0",
+        "timing_scope": "Write /etc/sysctl.d/99-ceng374-lab.conf, apply via sysctl -p and verify /proc/sys.",
+        "real_seconds": [
+          0.0065,
+          0.0068,
+          0.0067,
+          0.0066,
+          0.0067,
+          0.0062,
+          0.0061,
+          0.0088,
+          0.0068,
+          0.0083
+        ],
+        "mean_seconds": 0.00695
+      }
+    }
+  ],
+  "note": "Package costs use the ceiling of three pre-experiment cached Ubuntu timings; CIS hardening costs use conservative integer planning floors (2 s for sshd syntax check, reload, and systemd readiness poll; 1 s minimum integer unit for sysctl)."
+}

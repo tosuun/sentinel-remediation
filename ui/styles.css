@@ -1,0 +1,70 @@
+:root {
+  color-scheme: dark;
+  --bg: #101715;
+  --panel: #18201d;
+  --line: #35433d;
+  --text: #edf2ed;
+  --muted: #a9b8af;
+  --accent: #bce997;
+  font: 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body {margin: 0; background: var(--bg); color: var(--text)}
+main, .masthead {max-width: 840px; margin: auto; padding-inline: 24px}
+.masthead {display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block: 20px; border-bottom: 1px solid var(--line)}
+.masthead strong {font-size: 20px; letter-spacing: -.7px; color: var(--accent)}
+.masthead span, .intro, .detail-body p {color: var(--muted)}
+.masthead span {font-size: 13px}
+main {padding-block: 32px 48px}
+h1 {font-size: clamp(30px, 5vw, 44px); letter-spacing: -.045em; margin: 0; line-height: 1.15}
+h2, h3 {font-size: 17px; margin: 0 0 8px}
+.intro {margin: 8px 0 24px}
+.panel {background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px}
+.budget-line, dialog header {display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap}
+.budget-line label {font-weight: 600}
+input, button {font: inherit; border-radius: 6px; border: 1px solid #53635a}
+input {background: var(--bg); color: var(--text); width: 5.2rem; padding: 6px 10px; font-size: 18px; font-variant-numeric: tabular-nums}
+button {cursor: pointer; color: var(--text); background: #26342c; padding: 6px 12px; font-size: 14px}
+button:hover:enabled {border-color: var(--accent)}
+button:disabled {opacity: .55; cursor: default}
+:focus-visible {outline: 2px solid var(--accent); outline-offset: 3px}
+.table-scroll {overflow-x: auto}
+table {width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; font-variant-numeric: tabular-nums}
+th, td {padding: 9px 6px; border-bottom: 1px solid var(--line)}
+th:first-child, td:first-child {padding-left: 0}
+thead th {font-size: 12px; font-weight: 500; color: var(--muted)}
+tbody th {font-weight: 500}
+td:last-child, thead th:last-child {text-align: right}
+.included {color: var(--accent); font-weight: 600}
+details {border-bottom: 1px solid var(--line)}
+summary {padding: 15px 2px; cursor: pointer; font-weight: 550}
+summary::marker {color: var(--muted)}
+.detail-body {padding: 0 2px 20px}
+.detail-body p {margin: 8px 0 12px}
+#global-error {color: #ffc4ae}
+dialog {width: min(750px, 94vw); max-height: 85vh; padding: 22px; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 10px}
+dialog::backdrop {background: #060b09bf}
+dialog h2 {overflow-wrap: anywhere}
+pre {background: var(--bg); padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 ui-monospace, monospace; max-height: 55vh; overflow: auto}
+@media (max-width: 540px) {
+  main, .masthead {padding-inline: 14px}
+  .panel {padding: 16px 12px}
+  th, td {padding-inline: 4px}
+  .table-scroll table {font-size: 13px}
+}
+small {display: block; font-size: 12px; font-weight: normal; color: var(--muted); overflow-wrap: anywhere}
+#inspect {background: var(--accent); color: var(--bg); font-weight: 600}
+#inspection-form {justify-content: flex-start}
+#inspection-info, #inspection-ports {color: var(--muted); font-size: 14px}
+#inspection-difference {font-weight: 600; color: var(--accent)}
+#inspection-result details {margin-top: 12px}
+.metric-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 18px}
+.metric-card {background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px}
+.metric-card span {display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted)}
+.metric-card strong {display: block; font-size: 18px; margin-top: 2px; color: var(--text)}
+.kind-pill {display: inline-block; font-size: 11px; font-weight: 500; padding: 1px 6px; margin-left: 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); vertical-align: middle}
+.action-row {display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px}
+.highlight-note {color: var(--accent) !important; font-weight: 550}
+.history-row {display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line)}
+.history-row:last-child {border-bottom: 0}

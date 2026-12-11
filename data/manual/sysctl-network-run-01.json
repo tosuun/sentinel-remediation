@@ -1,0 +1,22 @@
+{
+  "candidate_id": "harden_sysctl_network",
+  "kind": "config_hardening",
+  "package": "sysctl-network-config",
+  "ubuntu_release": "Ubuntu 24.04.3 LTS",
+  "cis_benchmark": "CIS Ubuntu Linux 24.04 LTS Benchmark 3.3.5 & 3.3.10 — Disable ICMP redirects and ensure TCP SYN cookies",
+  "nist_control": "NIST SP 800-53 SC-5, SC-7",
+  "installed_version_before": "accept_redirects=1",
+  "installed_version_after": "accept_redirects=0",
+  "config_path": "/etc/sysctl.d/99-ceng374-lab.conf",
+  "cvss_31_findings": [
+    {
+      "cve_id": "CIS-3.3.5",
+      "title": "IPv4 ICMP redirects accepted (net.ipv4.conf.all.accept_redirects=1)",
+      "score": 5.3,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "source_url": "https://www.cisecurity.org/benchmark/ubuntu_linux"
+    }
+  ],
+  "notes": "Controlled Linux kernel network misconfiguration scored with CVSS 3.1 methodology for prioritization alongside package CVEs. Persisting net.ipv4.conf.all.accept_redirects=0 and net.ipv4.tcp_syncookies=1 via /etc/sysctl.d/99-ceng374-lab.conf hardens routing without interrupting SSH.",
+  "timing_scope": "Write sysctl drop-in, apply kernel parameters with sysctl -p, and verify /proc/sys state."
+}

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use Sentinel or its benchmark suite in academic work, please cite it using this metadata."
+title: "Sentinel: Budget-Constrained Linux Vulnerability Prioritization and Verified Automated Remediation Using 0/1 Knapsack Optimization"
+version: "1.0.0"
+date-released: "2026-12-05"
+license: MIT
+authors:
+  - family-names: "Tosun"
+    given-names: "İbrahim Emir"
+    affiliation: "Department of Computer Engineering, Gazi University, Ankara, Türkiye"
+    orcid: "https://orcid.org/0009-0008-3945-8699"
+  - family-names: "Sağıroğlu"
+    given-names: "Şeref"
+    affiliation: "Department of Computer Engineering, Gazi University, Ankara, Türkiye"
+keywords:
+  - vulnerability prioritization
+  - patch management
+  - 0/1 knapsack optimization
+  - automated remediation
+  - Linux hardening
+  - CIS benchmarks
+  - CVSS
+  - EPSS
+repository-code: "https://github.com/tosuun/sentinel-remediation"

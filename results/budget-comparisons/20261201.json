@@ -1,0 +1,158 @@
+{
+  "source": "data/candidates.json",
+  "kind": "Offline planning comparison (5 controls, 7 findings: 5 CVEs + 2 CIS hardening controls)",
+  "actions": [
+    {"id": "update_python3_oauthlib", "cost_seconds": 3, "score": 21.0, "ratio": 7.0},
+    {"id": "update_aiohttp", "cost_seconds": 1, "score": 5.9, "ratio": 5.9},
+    {"id": "harden_sysctl_network", "cost_seconds": 1, "score": 5.3, "ratio": 5.3},
+    {"id": "harden_ssh_root_login", "cost_seconds": 2, "score": 7.5, "ratio": 3.75},
+    {"id": "update_python3_twisted", "cost_seconds": 4, "score": 4.3, "ratio": 1.075}
+  ],
+  "budgets": [
+    {
+      "budget_seconds": 2,
+      "comparisons": {
+        "knapsack": {
+          "budget_seconds": 2,
+          "selected_actions": ["harden_sysctl_network", "update_aiohttp"],
+          "total_cost_seconds": 2,
+          "total_score_units": 112,
+          "total_score": 11.2
+        },
+        "score": {
+          "budget_seconds": 2,
+          "selected_actions": ["harden_ssh_root_login"],
+          "total_cost_seconds": 2,
+          "total_score_units": 75,
+          "total_score": 7.5
+        },
+        "ratio": {
+          "budget_seconds": 2,
+          "selected_actions": ["harden_sysctl_network", "update_aiohttp"],
+          "total_cost_seconds": 2,
+          "total_score_units": 112,
+          "total_score": 11.2
+        }
+      },
+      "verified_optimum": true,
+      "knapsack_beats_score": true,
+      "knapsack_beats_ratio": false
+    },
+    {
+      "budget_seconds": 5,
+      "comparisons": {
+        "knapsack": {
+          "budget_seconds": 5,
+          "selected_actions": ["harden_sysctl_network", "update_aiohttp", "update_python3_oauthlib"],
+          "total_cost_seconds": 5,
+          "total_score_units": 322,
+          "total_score": 32.2
+        },
+        "score": {
+          "budget_seconds": 5,
+          "selected_actions": ["harden_ssh_root_login", "update_python3_oauthlib"],
+          "total_cost_seconds": 5,
+          "total_score_units": 285,
+          "total_score": 28.5
+        },
+        "ratio": {
+          "budget_seconds": 5,
+          "selected_actions": ["harden_sysctl_network", "update_aiohttp", "update_python3_oauthlib"],
+          "total_cost_seconds": 5,
+          "total_score_units": 322,
+          "total_score": 32.2
+        }
+      },
+      "verified_optimum": true,
+      "knapsack_beats_score": true,
+      "knapsack_beats_ratio": false
+    },
+    {
+      "budget_seconds": 6,
+      "comparisons": {
+        "knapsack": {
+          "budget_seconds": 6,
+          "selected_actions": ["harden_ssh_root_login", "update_aiohttp", "update_python3_oauthlib"],
+          "total_cost_seconds": 6,
+          "total_score_units": 344,
+          "total_score": 34.4
+        },
+        "score": {
+          "budget_seconds": 6,
+          "selected_actions": ["harden_ssh_root_login", "update_aiohttp", "update_python3_oauthlib"],
+          "total_cost_seconds": 6,
+          "total_score_units": 344,
+          "total_score": 34.4
+        },
+        "ratio": {
+          "budget_seconds": 6,
+          "selected_actions": ["harden_sysctl_network", "update_aiohttp", "update_python3_oauthlib"],
+          "total_cost_seconds": 5,
+          "total_score_units": 322,
+          "total_score": 32.2
+        }
+      },
+      "verified_optimum": true,
+      "knapsack_beats_score": false,
+      "knapsack_beats_ratio": true
+    },
+    {
+      "budget_seconds": 7,
+      "comparisons": {
+        "knapsack": {
+          "budget_seconds": 7,
+          "selected_actions": ["harden_ssh_root_login", "harden_sysctl_network", "update_aiohttp", "update_python3_oauthlib"],
+          "total_cost_seconds": 7,
+          "total_score_units": 397,
+          "total_score": 39.7
+        },
+        "score": {
+          "budget_seconds": 7,
+          "selected_actions": ["harden_ssh_root_login", "harden_sysctl_network", "update_aiohttp", "update_python3_oauthlib"],
+          "total_cost_seconds": 7,
+          "total_score_units": 397,
+          "total_score": 39.7
+        },
+        "ratio": {
+          "budget_seconds": 7,
+          "selected_actions": ["harden_ssh_root_login", "harden_sysctl_network", "update_aiohttp", "update_python3_oauthlib"],
+          "total_cost_seconds": 7,
+          "total_score_units": 397,
+          "total_score": 39.7
+        }
+      },
+      "verified_optimum": true,
+      "knapsack_beats_score": false,
+      "knapsack_beats_ratio": false
+    },
+    {
+      "budget_seconds": 11,
+      "comparisons": {
+        "knapsack": {
+          "budget_seconds": 11,
+          "selected_actions": ["harden_ssh_root_login", "harden_sysctl_network", "update_aiohttp", "update_python3_oauthlib", "update_python3_twisted"],
+          "total_cost_seconds": 11,
+          "total_score_units": 440,
+          "total_score": 44.0
+        },
+        "score": {
+          "budget_seconds": 11,
+          "selected_actions": ["harden_ssh_root_login", "harden_sysctl_network", "update_aiohttp", "update_python3_oauthlib", "update_python3_twisted"],
+          "total_cost_seconds": 11,
+          "total_score_units": 440,
+          "total_score": 44.0
+        },
+        "ratio": {
+          "budget_seconds": 11,
+          "selected_actions": ["harden_ssh_root_login", "harden_sysctl_network", "update_aiohttp", "update_python3_oauthlib", "update_python3_twisted"],
+          "total_cost_seconds": 11,
+          "total_score_units": 440,
+          "total_score": 44.0
+        }
+      },
+      "verified_optimum": true,
+      "knapsack_beats_score": false,
+      "knapsack_beats_ratio": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Sentinel has zero third-party runtime dependencies (Python >= 3.10 standard library only).
+# Optional developer / CI tools (linting, static security analysis, coverage):
+# bandit>=1.7.10
+# coverage>=7.6.0
+# ruff>=0.7.0

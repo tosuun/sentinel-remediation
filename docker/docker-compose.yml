@@ -1,0 +1,10 @@
+services:
+  sentinel-repro:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: sentinel-remediation:1.0.0
+    volumes:
+      - ../benchmarks/results:/workspace/benchmarks/results
+      - ../benchmarks/figures:/workspace/benchmarks/figures
+    command: ["sh", "-c", "python3 -B -m unittest discover -s tests -v && python3 -B benchmarks/run_benchmarks.py"]

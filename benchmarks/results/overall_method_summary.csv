@@ -1,0 +1,9 @@
+scoring_mode,method,total_instances,score_reduced_mean,score_reduced_sd,risk_reduction_mean_pct,risk_reduction_sd_pct,risk_reduction_ci95,optimality_gap_mean_pct,optimality_gap_sd_pct,optimality_gap_ci95,budget_util_mean_pct,budget_util_sd_pct,kev_coverage_mean_pct,kev_coverage_sd_pct,latency_mean_ms,latency_sd_ms
+cvss_sum,knapsack,450,424.56,317.07,77.394,12.067,1.118,0.0,0.0,0.0,99.45,1.74,71.61,32.2,1.783,2.448
+cvss_sum,ratio,450,423.84,317.2,77.122,12.09,1.12,0.3639,0.7671,0.0711,98.48,2.83,71.64,32.41,0.134,0.11
+cvss_sum,score,450,361.34,275.96,67.267,16.06,1.488,14.101,9.7568,0.9039,99.81,0.97,67.38,33.07,0.019,0.015
+cvss_sum,fifo,450,277.22,224.57,52.025,17.428,1.615,34.2255,14.9446,1.3845,99.76,1.04,51.88,36.54,0.004,0.003
+threat_informed,knapsack,450,170.19,127.23,79.525,11.385,1.055,0.0,0.0,0.0,99.52,1.64,96.84,11.69,1.758,2.401
+threat_informed,ratio,450,169.93,127.28,79.275,11.475,1.063,0.3385,0.9402,0.0871,98.54,2.76,96.58,12.58,0.134,0.11
+threat_informed,score,450,150.38,113.73,71.267,14.142,1.31,11.0112,7.2817,0.6746,99.81,0.8,98.73,6.38,0.02,0.017
+threat_informed,fifo,450,108.42,88.61,52.084,17.725,1.642,35.8273,15.9131,1.4742,99.76,1.04,51.88,36.54,0.004,0.003

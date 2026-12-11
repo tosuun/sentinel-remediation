@@ -1,0 +1,22 @@
+{
+  "candidate_id": "harden_ssh_root_login",
+  "kind": "config_hardening",
+  "package": "openssh-server-config",
+  "ubuntu_release": "Ubuntu 24.04.3 LTS",
+  "cis_benchmark": "CIS Ubuntu Linux 24.04 LTS Benchmark 5.1.20 — Ensure SSH root login is disabled",
+  "nist_control": "NIST SP 800-53 AC-6(2), IA-2",
+  "installed_version_before": "PermitRootLogin yes",
+  "installed_version_after": "PermitRootLogin no",
+  "config_path": "/etc/ssh/sshd_config.d/00-ceng374-lab.conf",
+  "cvss_31_findings": [
+    {
+      "cve_id": "CIS-5.1.20",
+      "title": "SSH direct root login permitted (PermitRootLogin yes)",
+      "score": 7.5,
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "source_url": "https://www.cisecurity.org/benchmark/ubuntu_linux"
+    }
+  ],
+  "notes": "Controlled configuration misconfiguration scored with CVSS 3.1 methodology for prioritization alongside package CVEs. Writing a drop-in configuration under /etc/ssh/sshd_config.d/00-ceng374-lab.conf disables direct root login without affecting the lab user SSH session.",
+  "timing_scope": "Write drop-in file, validate syntax with sshd -t, reload ssh service, and verify active state."
+}

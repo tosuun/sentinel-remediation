@@ -1,0 +1,7 @@
+scoring_mode,comparison,total_pairs,wins,ties,losses,mean_gain_pts,sd_gain_pts,ci95_gain_pts,mean_gain_risk_pct,sd_gain_risk_pct,ci95_gain_risk_pct,wilcoxon_W_plus,wilcoxon_z,wilcoxon_p_value,effect_size_r,paired_cohens_d,paired_t_stat,paired_t_p_value,significant_alpha_0_05
+cvss_sum,knapsack_vs_ratio,450,245,205,0,0.719,1.024,0.095,0.272,0.577,0.053,30135.0,13.5719,5.875e-42,0.6398,0.7026,14.9038,4.228e-41,True
+cvss_sum,knapsack_vs_score,450,435,15,0,63.226,62.545,5.794,10.127,5.991,0.555,94830.0,18.0726,5.241e-73,0.8519,1.0109,21.4439,9.358e-71,True
+cvss_sum,knapsack_vs_fifo,450,450,0,0,147.341,123.57,11.448,25.369,9.281,0.86,101475.0,18.3812,1.859e-75,0.8665,1.1924,25.294,2.119e-88,True
+threat_informed,knapsack_vs_ratio,450,236,214,0,0.264,0.426,0.04,0.251,0.63,0.058,27966.0,13.344,1.284e-40,0.629,0.6197,13.1451,1.279e-33,True
+threat_informed,knapsack_vs_score,450,432,18,0,19.814,19.3,1.788,8.259,4.741,0.439,93528.0,18.0103,1.619e-72,0.849,1.0267,21.7786,2.682e-72,True
+threat_informed,knapsack_vs_fifo,450,448,2,0,61.767,52.276,4.843,27.441,10.541,0.977,100576.0,18.3403,3.943e-75,0.8646,1.1816,25.0648,2.328e-87,True
