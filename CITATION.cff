@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use Sentinel or its benchmark suite in academic work, please cite it using this metadata."
-title: "Sentinel: Budget-Constrained Linux Vulnerability Prioritization and Verified Automated Remediation Using 0/1 Knapsack Optimization"
+title: "Sentinel: Budget-Constrained Linux Vulnerability Prioritization and Verified Remediation"
 version: "1.0.0"
 date-released: "2026-12-05"
 license: MIT

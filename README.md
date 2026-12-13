@@ -1,6 +1,6 @@
-# Sentinel — Budget-Constrained Linux Vulnerability Prioritization & Verified Automated Remediation
+# Sentinel: Budget-Constrained Linux Vulnerability Prioritization and Verified Remediation
 
-**CENG 374 — Computer Security · Department of Computer Engineering, Gazi University**  
+**CENG 374 — Introduction to Computer Security · Department of Computer Engineering, Gazi University**  
 Zero external runtime dependencies (Python 3 standard library only) · Offline macOS/Linux controller + isolated Ubuntu 24.04 LTS (ARM64) target VM.
 
 ![Sentinel Architecture](docs/fig_architecture_bw.svg)
@@ -125,7 +125,7 @@ See [CITATION.cff](CITATION.cff):
 ```bibtex
 @software{tosun2026sentinel,
   author  = {Tosun, İbrahim Emir and Sağıroğlu, Şeref},
-  title   = {Sentinel: Budget-Constrained Linux Vulnerability Prioritization and Verified Automated Remediation Using 0/1 Knapsack Optimization},
+  title   = {Sentinel: Budget-Constrained Linux Vulnerability Prioritization and Verified Remediation},
   year    = {2026},
   version = {1.0.0},
   url     = {https://github.com/tosuun/sentinel-remediation}
